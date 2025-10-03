@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task 5</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    #container {
+      width: 820px;
+      margin: 0px auto 0;
+      background: none;
+    }
+    .item {
+      background-color: #bdf6f9;
+      border: none;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 0 26px 0;
+      border-bottom: 2px solid #222;
+      position: relative;
+    }
+    .title {
+      font-weight: bold;
+      font-size: 1.36em;
+      margin-left: 16px;
+      margin-bottom: 0;
+      margin-top: 6px;
+    }
+    .text {
+      font-size: 15px;
+      margin-left: 16px;
+      margin-top: 2px;
+      margin-bottom: 20px;
+      max-width: 800px;
+    }
+    .centerbtnwrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-top: 0px;
+    }
+    .popup-btn {
+      font-family: Arial, sans-serif;
+      display: block;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #00ff15 30%, #136901 99%);
+      color: #fff;
+      font-size: 13px;
+      padding: 6px 6px;
+      min-width: 30px;
+      box-shadow: 0 0 3px 0 #000000;
+      cursor: pointer;
+      text-align: center;
+      outline: none;
+      border: none;
+      letter-spacing: 0.01em;
+    }
+
+    .item.red {
+      background: #fb7070;
+    }
+    .item:hover, .item.hovered {
+      background: #fb7070;
+    }
+    #popup-bg {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: #ccc;
+      opacity: 0.53;
+      z-index: 6;
+    }
+    #popup {
+      position: fixed;
+      display: none;
+      z-index: 10;
+      left: 50%;
+      top: 34%;
+      transform: translate(-50%, -23%);
+      background: #f2ff91;
+      padding: 18px 30px 20px 36px;
+      min-width: 500px;
+      border-radius: 0;
+      font-size: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.17);
+    }
+    #popup .popup-title {
+      font-size: 2em;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 7px;
+    }
+    #popup .popup-text {
+      padding: 20px 0px 0px 0px;  
+      line-height: 1.36;
+    }
+
+    .popup-text p {
+    margin-top: 0px;
+    margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="container">
+  <div class="item" id="item1">
+    <div class="title">Новость 1</div>
+    <div class="text">
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Beatae voluptatum suscipit sed delectus facere veritatis autem quisquam unde nam doloribus?
+    </div>
+    <div class="centerbtnwrap">
+      <button class="popup-btn"
+        onmouseenter="hoverItem(1)"
+        onmouseleave="unhoverItem(1)"
+        onclick="openPopup(1)">
+        Открыть всплывающее окно
+      </button>
+    </div>
+  </div>
+  <div class="item" id="item2">
+    <div class="title">Новость 2</div>
+    <div class="text">
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Beatae voluptatum suscipit sed delectus facere veritatis autem quisquam unde nam doloribus?
+    </div>
+    <div class="centerbtnwrap">
+      <button class="popup-btn"
+        onmouseenter="hoverItem(2)"
+        onmouseleave="unhoverItem(2)"
+        onclick="openPopup(2)">
+        Открыть всплывающее окно
+      </button>
+    </div>
+  </div>
+  <div class="item" id="item3">
+    <div class="title">Новость 3</div>
+    <div class="text">
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Beatae voluptatum suscipit sed delectus facere veritatis autem quisquam unde nam doloribus?
+    </div>
+    <div class="centerbtnwrap">
+      <button class="popup-btn"
+        onmouseenter="hoverItem(3)"
+        onmouseleave="unhoverItem(3)"
+        onclick="openPopup(3)">
+        Открыть всплывающее окно
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="popup-bg"></div>
+<div id="popup">
+  <div class="popup-title"></div>
+  <div class="popup-text"></div>
+</div>
+
+<script>
+  const container = document.getElementById('container');
+  const popupBg = document.getElementById('popup-bg');
+  const popup = document.getElementById('popup');
+  const popupTitle = popup.querySelector('.popup-title');
+  const popupText = popup.querySelector('.popup-text');
+
+const newsDetails = {
+  1: `<p>Новость 1: Lorem ipsum dolor sit amet consectetur adipisicing elit.
+Amet asperiores aut nihil! Corporis debitis labore fugiat id, eligendi ratione veritatis!</p>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam hic, ipsa, ullam, cupiditate eveniet at voluptate corrupti commodi nobis ratione voluptatem! Vel animi totam cupiditate doloribus ad ab exercitationem officia eveniet impedit? Deleniti quasi nisi consectetur perspiciatis quibusdam nostrum, enim perferendis nam, magni molestias recusandae id libero vitae, repudiandae praesentium.</p>`,
+  2: `<p>Новость 2: Lorem ipsum, dolor sit amet consectetur adipisicing elit. A, alias.</p>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam hic, ipsa, ullam, cupiditate eveniet at voluptate corrupti commodi nobis ratione voluptatem! Vel animi totam cupiditate doloribus ad ab exercitationem officia eveniet impedit? Deleniti quasi nisi consectetur perspiciatis quibusdam nostrum, enim perferendis nam, magni molestias recusandae id libero vitae, repudiandae praesentium.</p>`,
+  3: `<p>Новость 3: Lorem ipsum, dolor sit amet consectetur adipisicing elit. A, alias.</p>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam hic, ipsa, ullam, cupiditate eveniet at voluptate corrupti commodi nobis ratione voluptatem! Vel animi totam cupiditate doloribus ad ab exercitationem officia eveniet impedit? Deleniti quasi nisi consectetur perspiciatis quibusdam nostrum, enim perferendis nam, magni molestias recusandae id libero vitae, repudiandae praesentium.</p>`
+};
+
+
+  function openPopup(n) {
+    popupBg.style.display = 'block';
+    popup.style.display = 'block';
+    popupTitle.textContent = `Новость ${n}`;
+    popupText.innerHTML = newsDetails[n];
+    container.classList.add('dimmed');
+  }
+
+  function closePopup() {
+    popup.style.display = 'none';
+    popupBg.style.display = 'none';
+    container.classList.remove('dimmed');
+  }
+
+  popupBg.addEventListener('click', closePopup);
+
+  function hoverItem(n) {
+    document.getElementById('item' + n).classList.add('red');
+  }
+  function unhoverItem(n) {
+    document.getElementById('item' + n).classList.remove('red');
+  }
+</script>
+</body>
+</html>
